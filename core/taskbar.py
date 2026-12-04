@@ -161,6 +161,7 @@ class Taskbar(QFrame):
         layout.addWidget(self.peek_button)
 
         self._buttons: dict[str, QToolButton] = {}
+        self._pinned_app_ids: set[str] = set()
         self._add_pinned_button("explorer", QStyle.StandardPixmap.SP_DirIcon,
                                 "Cajón de Dinamita")
         self._add_pinned_button("text_editor", QStyle.StandardPixmap.SP_FileIcon,
@@ -229,6 +230,7 @@ class Taskbar(QFrame):
         button.setProperty("appId", app_id)
         self.app_row.addWidget(button)
         self._buttons[app_id] = button
+        self._pinned_app_ids.add(app_id)
 
     def add_app_button(self, app_id: str, title: str) -> None:
         """Marca una aplicación abierta o añade un botón si no estaba fijada."""
@@ -253,6 +255,12 @@ class Taskbar(QFrame):
         if button is None:
             return
         count = len(self.desktop.window_manager.windows_for_app(app_id))
+        if count == 0 and app_id not in self._pinned_app_ids:
+            self.app_row.removeWidget(button)
+            self._buttons.pop(app_id, None)
+            button.hide()
+            button.deleteLater()
+            return
         button.setProperty("running", count > 0)
         button.setText(str(count) if count > 1 else "")
         button.setFixedWidth(58 if count > 1 else 42)

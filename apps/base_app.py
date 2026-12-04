@@ -6,7 +6,7 @@ from collections import deque
 from time import monotonic
 from typing import Any
 
-from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QPoint, QRect, Qt
+from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QPoint, QRect, Qt, Signal
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
     QApplication, QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel,
@@ -16,6 +16,8 @@ from PySide6.QtWidgets import (
 
 class AppWindow(QMainWindow):
     """Ventana frameless con barra de título y acciones básicas."""
+
+    closed = Signal()
 
     def __init__(self, title: str, width: int = 800, height: int = 560) -> None:
         super().__init__()
@@ -237,6 +239,7 @@ class AppWindow(QMainWindow):
         """Aplica una animación breve antes de cerrar."""
         if getattr(self, "_closing", False):
             event.accept()
+            self.closed.emit()
             return
         event.ignore()
         self._closing = True

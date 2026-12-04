@@ -107,6 +107,8 @@ class Desktop(QWidget):
             title_text = title.text() if title else app_id
             self.taskbar.add_app_button(app_id, title_text)
             window.destroyed.connect(self.taskbar.refresh_groups)
+            if hasattr(window, "closed"):
+                window.closed.connect(self.taskbar.refresh_groups)
 
     def peek_windows(self, enabled: bool) -> None:
         """Minimiza temporalmente las ventanas al pasar por Mostrar escritorio."""

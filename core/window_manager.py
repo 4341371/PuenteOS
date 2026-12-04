@@ -51,6 +51,8 @@ class WindowManager:
         window._puente_window_key = key
         self._windows[key] = window
         window.destroyed.connect(lambda _=None, item_key=key: self._windows.pop(item_key, None))
+        if hasattr(window, "closed"):
+            window.closed.connect(lambda item_key=key: self._windows.pop(item_key, None))
         if desktop is not None:
             area = desktop.rect().adjusted(12, 12, -12, -60)
             width = min(window.width(), max(240, area.width()))
