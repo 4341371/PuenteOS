@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import QDir, QSize, Qt
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import (
     QFileSystemModel, QLabel, QLineEdit, QListView, QPlainTextEdit,
@@ -23,7 +23,8 @@ class ExplorerApp(ExplorerNavigationMixin, ExplorerOperationsMixin, AppWindow):
     def __init__(self) -> None:
         super().__init__("Cajón de Dinamita", 1040, 680)
         self.model = QFileSystemModel(self)
-        self.model.setRootPath(QDir.rootPath())
+        # Arranca en la carpeta personal: indexar / completo sería un deporte extremo.
+        self.model.setRootPath(str(Path.home()))
         self.model.setReadOnly(False)
         self.model.setNameFilterDisables(False)
         self.current_path = str(Path.home())
@@ -73,7 +74,7 @@ class ExplorerApp(ExplorerNavigationMixin, ExplorerOperationsMixin, AppWindow):
 
         self.tree = QTreeView()
         self.tree.setModel(self.model)
-        self.tree.setRootIndex(self.model.index(QDir.rootPath()))
+        self.tree.setRootIndex(self.model.index(str(Path.home())))
         self.tree.setHeaderHidden(True)
         for column in range(1, 4):
             self.tree.hideColumn(column)

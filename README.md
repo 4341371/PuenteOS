@@ -48,6 +48,8 @@ En Windows, activa el entorno con `.venv\\Scripts\\activate` antes de instalar l
 
 La terminal es una shell real solicitada por el proyecto; las funciones simuladas no ejecutan apagado, reinicio, kill ni cambios administrativos en el equipo.
 
+La terminal ofrece comandos comunes con nombres de CMD y Linux: `help`/`ayuda`, `cls`/`clear`, `dir`/`ls`, `type`/`cat`, `cd`, `pwd`, `mkdir`/`md`, `echo`, `whoami`, `date`, `time`, `history` y `exit`. Los demás comandos se envían al shell nativo disponible. Para mantener la interfaz fluida, la salida visible se limita a 3000 líneas y las lecturas `type`/`cat` a 256 KB.
+
 ## Apagado
 
 **Apagar** solo cierra la app. Tu PC sigue encendido. Mortadelo no tiene permiso para apagar tu PC; la TIA lo prohíbe.
