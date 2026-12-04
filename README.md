@@ -54,6 +54,8 @@ La terminal ofrece comandos comunes con nombres de CMD y Linux: `help`/`ayuda`, 
 
 **Apagar** solo cierra la app. Tu PC sigue encendido. Mortadelo no tiene permiso para apagar tu PC; la TIA lo prohíbe.
 
+La pantalla de apagado muestra la fotografía local `foto.png` a pantalla completa como fondo; conserva la foto completa centrada y rellena el resto de la pantalla con una versión atenuada para no recortar a los agentes.
+
 ## Licencia
 
 MIT, o Licencia de la TIA: no copiar, no pegar, no hacer nada.
