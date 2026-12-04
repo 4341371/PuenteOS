@@ -44,7 +44,7 @@ En Windows, activa el entorno con `.venv\\Scripts\\activate` antes de instalar l
 - **Ventanas Aero:** se alojan dentro del escritorio fullscreen (no muestran el host al moverlas); ajustar a mitades/esquinas, vista previa de zona, sacudir para minimizar las demás, cascada, selector visual y restauración de geometría.
 - **Barra:** miniaturas al pasar el puntero, Jump Lists con recientes y tareas, grupos con contador, Aero Peek y menú de propiedades.
 - **Explorador:** bibliotecas rápidas y carpetas fijadas, ruta editable, historial atrás/adelante, búsqueda en vivo, vistas de iconos/detalles, vista previa, propiedades, ZIP y papelera recuperable. Supr mueve a la papelera; no hay borrado permanente.
-- **Herramientas:** Administrador de tareas de solo lectura y Panel de control con consolas de dispositivos, eventos y propiedades. Incluye Recortes, lupa, teclado virtual, mapa de caracteres y notas adhesivas persistentes. Las operaciones de seguridad, red y mantenimiento son simuladas.
+- **Herramientas:** Administrador de tareas de solo lectura y Panel de control con acciones para volúmenes de solo lectura, identidad de red, servicios ficticios, sonido, perfiles, temas, accesibilidad y copias restaurables de preferencias. Incluye Recortes, lupa, teclado virtual, mapa de caracteres y notas adhesivas persistentes. Las operaciones de seguridad, red y mantenimiento son simuladas; nunca cambian servicios, firewall, cuentas o discos reales.
 
 La terminal es una shell real solicitada por el proyecto; las funciones simuladas no ejecutan apagado, reinicio, kill ni cambios administrativos en el equipo.
 

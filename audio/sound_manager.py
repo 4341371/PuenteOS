@@ -17,6 +17,9 @@ class SoundManager:
         if cls._instance is None:
             cls._instance = super().__new__(cls)
             cls._instance.effects = {}
+            cls._instance.master_volume = float(
+                QSettings("puenteOS", "MortadeloSins").value("sound_volume", 0.7)
+            )
             cls._instance.load()
         return cls._instance
 
@@ -38,7 +41,7 @@ class SoundManager:
             return
         effect = self.effects.get(name)
         if effect:
-            effect.setVolume(volume)
+            effect.setVolume(min(1.0, max(0.0, volume * self.master_volume)))
             effect.play()
 
     def set_enabled(self, enabled: bool) -> None:
@@ -47,5 +50,7 @@ class SoundManager:
 
     def set_volume(self, volume: float) -> None:
         """Ajusta los efectos cargados."""
+        self.master_volume = min(1.0, max(0.0, volume))
+        QSettings("puenteOS", "MortadeloSins").setValue("sound_volume", self.master_volume)
         for effect in self.effects.values():
-            effect.setVolume(volume)
+            effect.setVolume(self.master_volume)

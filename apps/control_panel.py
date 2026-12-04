@@ -78,9 +78,18 @@ class ControlPanelApp(AppWindow):
         return page
 
     def _run_action(self, label: str) -> None:
-        """Simula operaciones administrativas sin modificar el sistema real."""
+        """Abre herramientas o ajustes con comportamiento propio de puenteOS."""
         if label == "Administrador de tareas":
             self._open_tool("task_manager")
+            return
+        if label == "Propiedades del sistema":
+            self._open_tool("system_properties")
+            return
+        if label == "Visor de eventos":
+            self._open_tool("event_viewer")
+            return
+        if label in {"Administrador de dispositivos", "Ver dispositivos"}:
+            self._open_tool("device_manager")
             return
         tool_ids = {
             "Teclado en pantalla": "onscreen_keyboard",
@@ -91,22 +100,15 @@ class ControlPanelApp(AppWindow):
         if label in tool_ids:
             self._open_tool(tool_ids[label])
             return
-        messages = {
-            "Windows Update": "No hay actualizaciones disponibles. Frodo ya revisó (dice).",
-            "Firewall": "Protección simulada activa. No se han cambiado reglas reales.",
-            "Modo avión": "Modo avión simulado: el escritorio no tiene alas.",
-            "Desinstalar (prohibido por la TIA)": "No se puede. La TIA lo prohíbe.",
-            "Copia de seguridad": "Punto de respaldo ficticio creado en la imaginación de Mortadelo.",
-            "Restaurar sistema": "Punto de restauración simulado. La máquina del tiempo sigue en mantenimiento.",
-            "Administración de discos": "Particiones ficticias inspeccionadas; no se ha tocado ningún disco.",
-            "Servicios": "Los servicios de puenteOS se administran en modo simulación.",
-            "Defender": "Escaneo simulado completo: 0 amenazas y 1 Frodo sin confirmar.",
-            "UAC": "Control de cuentas simulado: la TIA pregunta antes de cada ocurrencia.",
-            "Escritorio remoto": "Conexiones remotas deshabilitadas en esta simulación.",
-            "Red oculta": "No se encontraron redes ocultas. Frodo no cuenta como router.",
-            "Solucionador de problemas": "Diagnóstico: Frodo está en todas partes y en ninguna.",
-        }
-        QMessageBox.information(self, label, messages.get(label, f"{label}: configuración simulada, ningún cambio en el sistema real."))
+        if label == "Desinstalar (prohibido por la TIA)":
+            QMessageBox.information(self, "TIA", "No se puede desinstalar el Panel de control. La TIA lo prohíbe.")
+            return
+        if label == "Fondo de escritorio":
+            self._open_tool("settings")
+            return
+        from apps.control_panel_actions import ControlActionDialog
+        dialog = ControlActionDialog(self, label)
+        dialog.exec()
 
     def _open_tool(self, app_id: str) -> None:
         """Abre otra consola de puenteOS."""
@@ -119,15 +121,17 @@ class ControlPanelApp(AppWindow):
         if app is None:
             return
         enabled = QSettings("puenteOS", "MortadeloSins").value("high_contrast", False, type=bool)
-        palette = QPalette()
+        if not hasattr(app, "_puente_base_stylesheet"):
+            app._puente_base_stylesheet = app.styleSheet()
         if not enabled:
-            palette.setColor(QPalette.ColorRole.Window, __import__("PySide6.QtGui", fromlist=["QColor"]).QColor("#000000"))
-            palette.setColor(QPalette.ColorRole.WindowText, __import__("PySide6.QtGui", fromlist=["QColor"]).QColor("#FFFF00"))
-            palette.setColor(QPalette.ColorRole.Base, __import__("PySide6.QtGui", fromlist=["QColor"]).QColor("#000000"))
-            palette.setColor(QPalette.ColorRole.Text, __import__("PySide6.QtGui", fromlist=["QColor"]).QColor("#FFFF00"))
-            app.setPalette(palette)
+            app.setStyleSheet(
+                app._puente_base_stylesheet + "\n"
+                "QWidget { color: #ffff00 !important; background-color: #000000; }"
+                "QPushButton, QToolButton, QLineEdit, QPlainTextEdit, QTextEdit, QListWidget {"
+                "color: #ffff00; background: #000000; border: 2px solid #ffff00; }"
+            )
         else:
-            app.setPalette(QApplication.style().standardPalette())
+            app.setStyleSheet(app._puente_base_stylesheet)
         QSettings("puenteOS", "MortadeloSins").setValue("high_contrast", not enabled)
 
 
